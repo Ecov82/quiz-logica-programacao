@@ -3,5 +3,21 @@
         "nome": "Edmilson",
         "email": "edmilson.vieira@sistemafiep.org.br",
         "senha": "Rc123"
+    },
+    {
+        "nome": "emanuel",
+        "email": "emanuel@gmail.com",
+        "senha": "123"
+    },
+    {
+        "nome": "edmilson",
+        "email": "ed@gmail",
+        "senha": "1234"
+    }
+    ,
+    {
+        "nome": "Cleiton",
+        "email": "cleiton@gmail.com",
+        "senha": "edmilson"
     }
 ]

@@ -10,7 +10,7 @@ def gerar_banner() -> str:
         " |  _ <| |_| ||  /\    | | |  | || |  | ||  ||  |\  |    \n"
         " |_ | \_\\___/||_/   \__| |_|  | ||_|  |_||__||__| \_|    \n"
         "                                                         \n"
-        "              QUIZ MASTER - CONSOLE                      \n"
+        "                 devAlunos - CONSOLE                     \n"
         "=====================================================    \n"
         "Sistema de perguntas e respostas com arquitetura preparada para crescimento futuro.\n"
     )

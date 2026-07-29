@@ -3,13 +3,13 @@
 import os
 import sys
 from pathlib import Path
-from typing import Optional
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from models.jogador import Jogador
+from models.ranking import Ranking
 from services.quiz_service import QuizService
 from services.ranking_service import RankingService
 from services.usuario_service import UsuarioService
@@ -23,7 +23,7 @@ class QuizController:
         self.usuario_service = UsuarioService()
         self.quiz_service = QuizService()
         self.ranking_service = RankingService()
-        self.usuario_logado: Optional[str] = None
+        self.usuario_logado: str | None = None
 
     def limpar_tela(self) -> None:
         os.system("cls" if os.name == "nt" else "clear")
@@ -33,16 +33,17 @@ class QuizController:
 
     def exibir_menu_principal(self) -> None:
         print("\n1 - Jogar")
-        print("2 - Ranking")
-        print("3 - Histórico")
-        print("4 - Usuários")
-        print("5 - Configurações")
-        print("6 - Sobre")
-        print("7 - Adicionar nova pergunta")
-        print("8 - Adicionar categoria")
-        print("9 - Ver perguntas cadastradas")
-        print("10 - Editar pergunta existente")
-        print("11 - Excluir pergunta cadastrada")
+        print("2 - Usuários")
+        print("3 - Login")
+        print("4 - Histórico")
+        print("5 - Ranking")
+        print("6 - Configurações")
+        print("7 - Sobre")
+        print("8 - Adicionar nova pergunta")
+        print("9 - Adicionar categoria")
+        print("10 - Ver perguntas cadastradas")
+        print("11 - Editar pergunta existente")
+        print("12 - Excluir pergunta cadastrada")
         print("0 - Sair")
 
     def iniciar(self) -> None:
@@ -59,24 +60,26 @@ class QuizController:
             if opcao == "1":
                 self.jogar()
             elif opcao == "2":
-                self.exibir_ranking()
-            elif opcao == "3":
-                self.exibir_historico()
-            elif opcao == "4":
                 self.exibir_menu_usuarios()
+            elif opcao == "3":
+                self.login_usuario()
+            elif opcao == "4":
+                self.exibir_historico()
             elif opcao == "5":
-                self.exibir_configuracoes()
+                self.exibir_ranking()
             elif opcao == "6":
-                self.exibir_sobre()
+                self.exibir_configuracoes()
             elif opcao == "7":
-                self.adicionar_pergunta()
+                self.exibir_sobre()
             elif opcao == "8":
-                self.adicionar_categoria()
+                self.adicionar_pergunta()
             elif opcao == "9":
-                self.ver_perguntas()
+                self.adicionar_categoria()
             elif opcao == "10":
-                self.editar_pergunta()
+                self.ver_perguntas()
             elif opcao == "11":
+                self.editar_pergunta()
+            elif opcao == "12":
                 self.excluir_pergunta()
             elif opcao == "0":
                 self.sair()
@@ -189,7 +192,7 @@ class QuizController:
                 return opcoes[int(escolha) - 1]
             print("Opção inválida. Tente novamente.")
 
-    def exibir_resultado_partida(self, jogador: Jogador, ranking: 'Ranking') -> None:
+    def exibir_resultado_partida(self, jogador: Jogador, ranking: Ranking) -> None:
         print("\n===== RESULTADO DA PARTIDA =====")
         print(f"Jogador: {jogador.nome}")
         print(f"Pontuação: {jogador.pontuacao}")
@@ -455,10 +458,10 @@ class QuizController:
     def exibir_sobre(self) -> None:
         self.limpar_tela()
         print("\n===== SOBRE =====")
-        print("Quiz Master")
+        print("devAlunos")
         print("Sistema desenvolvido em Python com arquitetura preparada para escalar.")
         print("Permite evolução futura para API REST, SQLite, Flask, FastAPI e front-end web.")
         input("\nPressione ENTER para continuar...")
 
     def sair(self) -> None:
-        print("\nObrigado por utilizar o Quiz Master!")
+        print("\nObrigado por utilizar o devAlunos!")

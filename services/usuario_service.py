@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import Optional
+# using PEP 604 union types (X | None)
 
 from interfaces.service_interface import ServiceInterface
 from models.usuario import Usuario
@@ -12,7 +12,7 @@ class UsuarioService(ServiceInterface):
     def __init__(self, repository: UsuarioRepository | None = None, logger: Logger | None = None) -> None:
         self.repository = repository or UsuarioRepository()
         self.logger = logger or Logger()
-        self.usuario_atual: Optional[Usuario] = None
+        self.usuario_atual: Usuario | None = None
 
     def iniciar(self) -> None:
         self.logger.info("Usuário service iniciado")
@@ -44,5 +44,5 @@ class UsuarioService(ServiceInterface):
             self.logger.info(f"Logout do usuário {self.usuario_atual.email}")
         self.usuario_atual = None
 
-    def obter_usuario_atual(self) -> Optional[Usuario]:
+    def obter_usuario_atual(self) -> Usuario | None:
         return self.usuario_atual

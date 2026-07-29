@@ -9,8 +9,8 @@ ARQUIVO_USUARIOS = "usuarios.json"
 ARQUIVO_RANKING = "ranking.txt"
 NIVEIS_DIFICULDADE = ["Fácil", "Médio", "Difícil"]
 MEDALHAS = {
-    "ouro": "🏆 Ouro",
-    "prata": "🥈 Prata",
-    "bronze": "🥉 Bronze",
+    "ouro": " Ouro",
+    "prata": " Prata",
+    "bronze": " Bronze",
 }
 TEMPO_POR_PERGUNTA_SEGUNDOS = 20
