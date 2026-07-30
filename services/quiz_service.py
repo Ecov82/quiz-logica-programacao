@@ -3,7 +3,6 @@
 import json
 import os
 import random
-from typing import List
 
 from interfaces.service_interface import ServiceInterface
 from models.jogador import Jogador
@@ -38,25 +37,25 @@ class QuizService(ServiceInterface):
     def executar(self, *args: object, **kwargs: object) -> object:
         raise NotImplementedError("Operação genérica não suportada")
 
-    def obter_dificuldades(self) -> List[str]:
+    def obter_dificuldades(self) -> list[str]:
         return NIVEIS_DIFICULDADE.copy()
 
-    def obter_categorias(self) -> List[str]:
-        categorias = self._carregar_categorias()
+    def obter_categorias(self) -> list[str]:
+        categorias: list[str] = self._carregar_categorias()
         for pergunta in self.pergunta_repository.carregar_perguntas():
             if pergunta.categoria not in categorias:
                 categorias.append(pergunta.categoria)
         self.logger.info(f"Categorias disponíveis: {categorias}")
         return categorias
 
-    def _carregar_categorias(self) -> List[str]:
+    def _carregar_categorias(self) -> list[str]:
         if not os.path.exists(self.caminho_categorias):
             return []
         with open(self.caminho_categorias, "r", encoding="utf-8") as handle:
             dados = json.load(handle)
         return dados if isinstance(dados, list) else []
 
-    def _salvar_categorias(self, categorias: List[str]) -> None:
+    def _salvar_categorias(self, categorias: list[str]) -> None:
         os.makedirs(os.path.dirname(self.caminho_categorias), exist_ok=True)
         with open(self.caminho_categorias, "w", encoding="utf-8") as handle:
             json.dump(categorias, handle, ensure_ascii=False, indent=4)
@@ -73,25 +72,19 @@ class QuizService(ServiceInterface):
         self.logger.info(f"Categoria criada: {categoria_limpa}")
         return categoria_limpa
 
-    def obter_perguntas_por_dificuldade(self, dificuldade: str, categoria: str | None = None) -> List[Pergunta]:
+    def obter_perguntas_por_dificuldade(self, dificuldade: str, categoria: str | None = None) -> list[Pergunta]:
         todas = self.pergunta_repository.carregar_perguntas()
         perguntas = [
             pergunta
             for pergunta in todas
             if pergunta.dificuldade == dificuldade and (categoria is None or categoria == "Todas" or pergunta.categoria == categoria)
         ]
-        if len(perguntas) < 5:
-            perguntas.extend(
-                pergunta
-                for pergunta in todas
-                if pergunta.dificuldade == dificuldade and pergunta not in perguntas
-            )
         self.logger.info(
             f"Carregado {len(perguntas)} perguntas para dificuldade {dificuldade} e categoria {categoria or 'todas'}"
         )
         return perguntas
 
-    def obter_perguntas_por_categoria(self, categoria: str) -> List[Pergunta]:
+    def obter_perguntas_por_categoria(self, categoria: str) -> list[Pergunta]:
         perguntas = [
             pergunta
             for pergunta in self.pergunta_repository.carregar_perguntas()
@@ -100,14 +93,14 @@ class QuizService(ServiceInterface):
         self.logger.info(f"Carregado {len(perguntas)} perguntas para categoria {categoria}")
         return perguntas
 
-    def selecionar_perguntas_aleatorias(self, quantidade: int, dificuldade: str, categoria: str | None = None) -> List[Pergunta]:
+    def selecionar_perguntas_aleatorias(self, quantidade: int, dificuldade: str, categoria: str | None = None) -> list[Pergunta]:
         perguntas = self.obter_perguntas_por_dificuldade(dificuldade, categoria)
         quantidade = min(quantidade, len(perguntas))
         selecionadas = random.sample(perguntas, quantidade)
         self.logger.info(f"Selecionadas {len(selecionadas)} perguntas aleatórias")
         return selecionadas
 
-    def listar_perguntas(self) -> List[Pergunta]:
+    def listar_perguntas(self) -> list[Pergunta]:
         perguntas = self.pergunta_repository.carregar_perguntas()
         self.logger.info(f"Listadas {len(perguntas)} perguntas")
         return perguntas
@@ -116,7 +109,7 @@ class QuizService(ServiceInterface):
         self,
         id: str,
         enunciado: str,
-        opcoes: List[str],
+        opcoes: list[str],
         resposta_correta: str,
         dificuldade: str,
         pontuacao: int,
@@ -164,7 +157,7 @@ class QuizService(ServiceInterface):
         self,
         id: str,
         enunciado: str,
-        opcoes: List[str],
+        opcoes: list[str],
         resposta_correta: str,
         dificuldade: str,
         pontuacao: int,

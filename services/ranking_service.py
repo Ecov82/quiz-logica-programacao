@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from typing import List
-
 from interfaces.service_interface import ServiceInterface
 from models.ranking import Ranking
 from repositories.ranking_repository import RankingRepository
@@ -23,5 +21,5 @@ class RankingService(ServiceInterface):
         self.repository.salvar_partida(ranking)
         self.logger.info(f"Ranking salvo para jogador {ranking.jogador}")
 
-    def obter_top_10(self) -> List[Ranking]:
+    def obter_top_10(self) -> list[Ranking]:
         return self.repository.carregar_top_10()

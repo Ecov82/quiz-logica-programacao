@@ -104,15 +104,21 @@ class QuizController:
             if self.usuario_logado is None:
                 print("É necessário estar logado para jogar.")
                 input("Pressione ENTER para continuar...")
-                return
+                break
 
             nome = self.solicitar_dado("Digite o nome do jogador (0 para voltar): ")
             if nome is None:
-                return
+                break
 
             jogador = self.quiz_service.criar_jogador(nome)
             dificuldade = self.selecionar_dificuldade()
+            if dificuldade is None:
+                break
+
             categoria = self.selecionar_categoria()
+            if categoria is None:
+                break
+
             perguntas = self.quiz_service.selecionar_perguntas_aleatorias(10, dificuldade, categoria)
             acertos = 0
             erros = 0
@@ -157,9 +163,9 @@ class QuizController:
 
             continuar = input("Deseja jogar outra partida? (1 - Sim / 0 - Não): ").strip()
             if continuar != "1":
-                return
+                break
 
-    def selecionar_dificuldade(self) -> str:
+    def selecionar_dificuldade(self) -> str | None:
         opcoes = self.quiz_service.obter_dificuldades()
         while True:
             self.limpar_tela()
@@ -170,12 +176,12 @@ class QuizController:
 
             escolha = input("Escolha o nível de dificuldade: ").strip()
             if escolha == "0":
-                return opcoes[0]
+                return None
             if escolha.isdigit() and 1 <= int(escolha) <= len(opcoes):
                 return opcoes[int(escolha) - 1]
             print("Opção inválida. Tente novamente.")
 
-    def selecionar_categoria(self) -> str:
+    def selecionar_categoria(self) -> str | None:
         categorias = self.quiz_service.obter_categorias()
         opcoes = ["Todas"] + categorias
         while True:
@@ -187,7 +193,7 @@ class QuizController:
 
             escolha = input("Escolha uma categoria: ").strip()
             if escolha == "0":
-                return "Todas"
+                return None
             if escolha.isdigit() and 1 <= int(escolha) <= len(opcoes):
                 return opcoes[int(escolha) - 1]
             print("Opção inválida. Tente novamente.")
